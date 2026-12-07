@@ -9,6 +9,9 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 
 concurrency:
   group: plugin-release
@@ -23,6 +26,12 @@ jobs:
         run: |
           node --check main.js
           node --test test.cjs
+      - name: Generate artifact attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
       - name: Publish version if new
         env:
           GH_TOKEN: ${{ github.token }}
