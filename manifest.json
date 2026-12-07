@@ -1,0 +1,9 @@
+{
+  "id": "zotlit-affiliation",
+  "name": "Literature Affiliation",
+  "version": "1.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Fill the last author’s institutions and countries from a paper DOI when a literature note is created.",
+  "author": "Jiaze-Li",
+  "isDesktopOnly": true
+}
